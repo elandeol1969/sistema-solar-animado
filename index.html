@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Solar Animado</title>
+    <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
+    <style>
+        :root {
+            --bg-color: #050508;
+            --orbit-color: rgba(255, 255, 255, 0.1);
+            --sun-glow: rgba(255, 165, 0, 0.4);
+        }
+
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-color);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* O SVG agora ocupa o máximo de espaço possível sem cortar nada */
+        svg {
+            width: 95vw;
+            height: 95vh;
+            display: block;
+        }
+
+        /* Estilo para as Órbitas */
+        .orbit {
+            fill: none;
+            stroke: var(--orbit-color);
+            stroke-width: 1;
+        }
+
+        /* Animação de Rotação - Centralizada em 500, 500 */
+        @keyframes orbit-rotation {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .planet-group {
+            transform-origin: 500px 500px;
+            animation: orbit-rotation linear infinite;
+        }
+
+        /* Pulsação do Sol */
+        @keyframes sun-pulse {
+
+            0%,
+            100% {
+                filter: drop-shadow(0 0 20px orange);
+                transform: scale(1);
+            }
+
+            50% {
+                filter: drop-shadow(0 0 40px gold);
+                transform: scale(1.05);
+            }
+        }
+
+        #sun {
+            transform-origin: 500px 500px;
+            animation: sun-pulse 4s ease-in-out infinite;
+        }
+
+        /* Tempos de Órbita */
+        .mercury-orbit {
+            animation-duration: 6s;
+        }
+
+        .venus-orbit {
+            animation-duration: 10s;
+        }
+
+        .earth-orbit {
+            animation-duration: 15s;
+        }
+
+        .mars-orbit {
+            animation-duration: 25s;
+        }
+
+        .jupiter-orbit {
+            animation-duration: 50s;
+        }
+
+        .saturn-orbit {
+            animation-duration: 80s;
+        }
+
+        .uranus-orbit {
+            animation-duration: 120s;
+        }
+
+        .neptune-orbit {
+            animation-duration: 180s;
+        }
+
+        .legend {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            color: white;
+            opacity: 0.7;
+            font-size: 14px;
+            pointer-events: none;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ViewBox 1000x1000 garante que o raio máximo de 450 caiba perfeitamente -->
+    <svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet">
+        <defs>
+            <!-- Fundo Estrelado -->
+            <pattern id="stars" x="0" y="0" width="250" height="250" patternUnits="userSpaceOnUse">
+                <circle cx="15" cy="15" r="0.8" fill="white" opacity="0.5" />
+                <circle cx="60" cy="90" r="0.5" fill="white" opacity="0.3" />
+                <circle cx="140" cy="50" r="1.1" fill="white" opacity="0.6" />
+                <circle cx="210" cy="180" r="0.7" fill="white" opacity="0.4" />
+                <circle cx="90" cy="200" r="0.9" fill="white" opacity="0.5" />
+            </pattern>
+
+            <!-- Gradientes para Planetas -->
+            <radialGradient id="sunGrad">
+                <stop offset="0%" stop-color="#fff700" />
+                <stop offset="100%" stop-color="#ff8c00" />
+            </radialGradient>
+            <radialGradient id="mercuryGrad" fx="30%" fy="30%">
+                <stop offset="0%" stop-color="#b5b5b5" />
+                <stop offset="100%" stop-color="#5a5a5a" />
+            </radialGradient>
+            <radialGradient id="venusGrad" fx="30%" fy="30%">
+                <stop offset="0%" stop-color="#e3bb76" />
+                <stop offset="100%" stop-color="#a17a3a" />
+            </radialGradient>
+            <radialGradient id="earthGrad" fx="30%" fy="30%">
+                <stop offset="0%" stop-color="#4b9cd3" />
+                <stop offset="100%" stop-color="#162c4a" />
+            </radialGradient>
+            <radialGradient id="marsGrad" fx="30%" fy="30%">
+                <stop offset="0%" stop-color="#ff6b6b" />
+                <stop offset="100%" stop-color="#8b0000" />
+            </radialGradient>
+            <radialGradient id="jupiterGrad" fx="30%" fy="30%">
+                <stop offset="0%" stop-color="#d39c7e" />
+                <stop offset="100%" stop-color="#7b4a35" />
+            </radialGradient>
+            <radialGradient id="saturnGrad" fx="30%" fy="30%">
+                <stop offset="0%" stop-color="#e2bf7d" />
+                <stop offset="100%" stop-color="#8a6b32" />
+            </radialGradient>
+            <radialGradient id="uranusGrad" fx="30%" fy="30%">
+                <stop offset="0%" stop-color="#b8e1e1" />
+                <stop offset="100%" stop-color="#4e8b8b" />
+            </radialGradient>
+            <radialGradient id="neptuneGrad" fx="30%" fy="30%">
+                <stop offset="0%" stop-color="#4169e1" />
+                <stop offset="100%" stop-color="#00008b" />
+            </radialGradient>
+        </defs>
+
+        <!-- Fundo -->
+        <rect width="1000" height="1000" fill="url(#stars)" />
+
+        <!-- Órbitas - Todas centralizadas em 500, 500 -->
+        <circle class="orbit" cx="500" cy="500" r="70" />
+        <circle class="orbit" cx="500" cy="500" r="110" />
+        <circle class="orbit" cx="500" cy="500" r="160" />
+        <circle class="orbit" cx="500" cy="500" r="210" />
+        <circle class="orbit" cx="500" cy="500" r="280" />
+        <circle class="orbit" cx="500" cy="500" r="350" />
+        <circle class="orbit" cx="500" cy="500" r="410" />
+        <circle class="orbit" cx="500" cy="500" r="470" />
+
+        <!-- O SOL -->
+        <circle id="sun" cx="500" cy="500" r="40" fill="url(#sunGrad)" />
+
+        <!-- Planetas -->
+        <g class="planet-group mercury-orbit" style="animation-delay: -1.2s;">
+            <circle cx="570" cy="500" r="4" fill="url(#mercuryGrad)" />
+        </g>
+
+        <g class="planet-group venus-orbit" style="animation-delay: -3.5s;">
+            <circle cx="610" cy="500" r="8" fill="url(#venusGrad)" />
+        </g>
+
+        <g class="planet-group earth-orbit" style="animation-delay: -7s;">
+            <circle cx="660" cy="500" r="10" fill="url(#earthGrad)" />
+            <circle cx="675" cy="500" r="2.5" fill="#ddd" />
+        </g>
+
+        <g class="planet-group mars-orbit" style="animation-delay: -12s;">
+            <circle cx="710" cy="500" r="7" fill="url(#marsGrad)" />
+        </g>
+
+        <g class="planet-group jupiter-orbit" style="animation-delay: -20s;">
+            <circle cx="780" cy="500" r="22" fill="url(#jupiterGrad)" />
+        </g>
+
+        <g class="planet-group saturn-orbit" style="animation-delay: -45s;">
+            <ellipse cx="850" cy="500" rx="30" ry="12" fill="none" stroke="#a48c6d" stroke-width="3" opacity="0.6" />
+            <circle cx="850" cy="500" r="18" fill="url(#saturnGrad)" />
+        </g>
+
+        <g class="planet-group uranus-orbit" style="animation-delay: -80s;">
+            <circle cx="910" cy="500" r="14" fill="url(#uranusGrad)" />
+        </g>
+
+        <g class="planet-group neptune-orbit" style="animation-delay: -130s;">
+            <circle cx="970" cy="500" r="13" fill="url(#neptuneGrad)" />
+        </g>
+
+    </svg>
+
+    <div class="legend">
+        <strong>Sistema Solar SVG</strong><br>
+        Velocidades proporcionais à distância.<br>
+        Gradientes aplicados para efeito 3D.<br>
+        © 2026 – Elan Deol
+
+    </div>
+
+
+</body>
+
+</html>
